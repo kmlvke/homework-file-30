@@ -43,7 +43,6 @@ public class RestaurantOrders {
         orders.forEach(System.out::println);
     }
 
-
     public List<Order> getMostExpensiveOrders(int n) {
         return orders.stream()
                 .sorted(Comparator.comparingDouble(Order::getTotal).reversed())
@@ -59,5 +58,22 @@ public class RestaurantOrders {
                 .toList();
     }
 
+    public List<Order> getHomeDeliveryOrders() {
+        return orders.stream()
+                .filter(Order::isHomeDelivery)
+                .toList();
+    }
+
+    public Order getMostExpensiveHomeDeliveryOrder() {
+        return getHomeDeliveryOrders().stream()
+                .max(Comparator.comparingDouble(Order::getTotal))
+                .orElse(null);
+    }
+
+    public Order getCheapestHomeDeliveryOrder() {
+        return getHomeDeliveryOrders().stream()
+                .min(Comparator.comparingDouble(Order::getTotal))
+                .orElse(null);
+    }
 
 }

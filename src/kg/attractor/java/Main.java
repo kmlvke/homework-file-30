@@ -17,6 +17,7 @@ public class Main {
 
         restaurantOrders.printOrders();
 
+        /////////////////////////////////////////////////////////////
         Scanner scanner = new Scanner(System.in);
 
         System.out.print("Сколько самых дорогих заказов показать? ");
@@ -41,6 +42,46 @@ public class Main {
 
         cheapestOrders.forEach(order ->
                 System.out.println(order.getTotal()));
+
+        //////////////////////////////////////////////////
+        System.out.println("Заказы с доставкой на дом:");
+
+        List<Order> homeOrders =
+                restaurantOrders.getHomeDeliveryOrders();
+
+        homeOrders.forEach(order ->
+                System.out.println(order.getTotal()));
+
+        System.out.println("Всего заказов с доставкой: " + homeOrders.size());
+        //////////////////////////////////////////////////////////////
+
+        System.out.println("\nВыбери заказ:");
+        System.out.println("1 — Самый дорогой заказ на дом");
+        System.out.println("2 — Самый дешёвый заказ на дом");
+
+        int choice = scanner.nextInt();
+
+        Order selectedOrder = null;
+
+        if (choice == 1) {
+            selectedOrder =
+                    restaurantOrders.getMostExpensiveHomeDeliveryOrder();
+        } else if (choice == 2) {
+            selectedOrder =
+                    restaurantOrders.getCheapestHomeDeliveryOrder();
+        } else {
+            System.out.println("Неверный выбор");
+        }
+
+        if (selectedOrder != null) {
+            System.out.println("Стоимость заказа: "
+                    + selectedOrder.getTotal());
+        } else if (choice == 1 || choice == 2) {
+            System.out.println("Заказов с доставкой на дом нет.");
+        }
+
+        ////////////////////////////////////////////////////////
+
 
     }
 }
