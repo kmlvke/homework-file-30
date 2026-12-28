@@ -4,6 +4,7 @@ import kg.attractor.java.homework.RestaurantOrders;
 import kg.attractor.java.homework.domain.Order;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 
 public class Main {
@@ -112,5 +113,35 @@ public class Main {
         emails.forEach(System.out::println);
 
         System.out.println("Количество уникальных email: " + emails.size());
+
+        ////////////////////////////////////////
+
+        System.out.println("\nГруппировка заказов по клиентам:");
+
+        Map<String, List<Order>> groupedOrders =
+                restaurantOrders.getOrdersGroupedByCustomer();
+
+        groupedOrders.forEach((customerName, customerOrders) -> {
+            System.out.println("\nКлиент: " + customerName);
+            System.out.println("Количество заказов: " + customerOrders.size());
+
+            customerOrders.forEach(order ->
+                    System.out.println("Стоимость: " + order.getTotal()));
+        });
+
+        System.out.println("\nВсего уникальных имён клиентов: "
+                + groupedOrders.size());
+
+        ///////////////////////////////////////
+
+        System.out.println("\nОбщая сумма заказов каждого клиента:");
+
+        Map<String, Double> customerTotals =
+                restaurantOrders.getTotalByCustomer();
+
+        customerTotals.forEach((customerName, total) ->
+                System.out.println(customerName + " — " + total));
+
+        System.out.println("\nВсего клиентов: " + customerTotals.size());
     }
 }
