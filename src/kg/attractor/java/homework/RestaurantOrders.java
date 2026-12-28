@@ -9,6 +9,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.List;
+import java.util.TreeSet;
+import java.util.stream.Collectors;
 
 public class RestaurantOrders {
     // Этот блок кода менять нельзя! НАЧАЛО!
@@ -87,5 +89,13 @@ public class RestaurantOrders {
         return orders.stream()
                 .mapToDouble(Order::getTotal)
                 .sum();
+    }
+
+    public List<String> getUniqueCustomerEmails() {
+        return orders.stream()
+                .map(order -> order.getCustomer().getEmail())
+                .collect(Collectors.toCollection(TreeSet::new))
+                .stream()
+                .toList();
     }
 }

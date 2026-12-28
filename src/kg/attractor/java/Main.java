@@ -102,5 +102,15 @@ public class Main {
 
         System.out.println("Общая стоимость всех заказов: "
                 + restaurantOrders.getTotalCost());
+
+        ////////////////////////////////////
+
+        System.out.println("\nУникальные email клиентов:");
+
+        List<String> emails = restaurantOrders.getUniqueCustomerEmails();
+
+        emails.forEach(System.out::println);
+
+        System.out.println("Количество уникальных email: " + emails.size());
     }
 }
