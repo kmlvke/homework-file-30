@@ -7,6 +7,7 @@ import kg.attractor.java.homework.domain.Order;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Comparator;
 import java.util.List;
 
 public class RestaurantOrders {
@@ -41,5 +42,22 @@ public class RestaurantOrders {
     public void printOrders() {
         orders.forEach(System.out::println);
     }
+
+
+    public List<Order> getMostExpensiveOrders(int n) {
+        return orders.stream()
+                .sorted(Comparator.comparingDouble(Order::getTotal).reversed())
+                .limit(n)
+                .toList();
+    }
+
+
+    public List<Order> getCheapestOrders(int n) {
+        return orders.stream()
+                .sorted(Comparator.comparingDouble(Order::getTotal))
+                .limit(n)
+                .toList();
+    }
+
 
 }
