@@ -1,7 +1,8 @@
 package kg.attractor.java.homework;
 
 import com.google.gson.Gson;
-
+import kg.attractor.java.homework.domain.Customer;
+import kg.attractor.java.homework.domain.Item;
 import kg.attractor.java.homework.domain.Order;
 
 import java.io.IOException;
@@ -112,6 +113,58 @@ public class RestaurantOrders {
                 .collect(Collectors.groupingBy(
                         order -> order.getCustomer().getFullName(),
                         Collectors.summingDouble(Order::getTotal)
+                ));
+    }
+
+    public Customer getCustomerWithMaxTotal() {
+        Map.Entry<String, Double> maxEntry = getTotalByCustomer()
+                .entrySet()
+                .stream()
+                .max(Map.Entry.comparingByValue())
+                .orElse(null);
+
+        if (maxEntry == null) {
+            return null;
+        }
+
+        return orders.stream()
+                .map(Order::getCustomer)
+                .filter(customer ->
+                        customer.getFullName().equals(maxEntry.getKey()))
+                .findFirst()
+                .orElse(null);
+    }
+
+    public double getTotalByCustomerName(String customerName) {
+        return getTotalByCustomer()
+                .getOrDefault(customerName, 0.0);
+    }
+
+    public Customer getCustomerWithMinTotal() {
+        Map.Entry<String, Double> minEntry = getTotalByCustomer()
+                .entrySet()
+                .stream()
+                .min(Map.Entry.comparingByValue())
+                .orElse(null);
+
+        if (minEntry == null) {
+            return null;
+        }
+
+        return orders.stream()
+                .map(Order::getCustomer)
+                .filter(customer ->
+                        customer.getFullName().equals(minEntry.getKey()))
+                .findFirst()
+                .orElse(null);
+    }
+
+    public Map<String, Integer> getSoldItemsByName() {
+        return orders.stream()
+                .flatMap(order -> order.getItems().stream())
+                .collect(Collectors.groupingBy(
+                        Item::getName,
+                        Collectors.summingInt(Item::getAmount)
                 ));
     }
 }

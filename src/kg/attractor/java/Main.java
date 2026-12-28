@@ -1,6 +1,7 @@
 package kg.attractor.java;
 
 import kg.attractor.java.homework.RestaurantOrders;
+import kg.attractor.java.homework.domain.Customer;
 import kg.attractor.java.homework.domain.Order;
 
 import java.util.List;
@@ -116,32 +117,65 @@ public class Main {
 
         ////////////////////////////////////////
 
-        System.out.println("\nГруппировка заказов по клиентам:");
-
         Map<String, List<Order>> groupedOrders =
                 restaurantOrders.getOrdersGroupedByCustomer();
 
-        groupedOrders.forEach((customerName, customerOrders) -> {
-            System.out.println("\nКлиент: " + customerName);
-            System.out.println("Количество заказов: " + customerOrders.size());
-
-            customerOrders.forEach(order ->
-                    System.out.println("Стоимость: " + order.getTotal()));
-        });
-
-        System.out.println("\nВсего уникальных имён клиентов: "
-                + groupedOrders.size());
-
-        ///////////////////////////////////////
-
-        System.out.println("\nОбщая сумма заказов каждого клиента:");
-
+        //////////////////////////////////////
         Map<String, Double> customerTotals =
                 restaurantOrders.getTotalByCustomer();
 
-        customerTotals.forEach((customerName, total) ->
-                System.out.println(customerName + " — " + total));
+        System.out.println("\nЗаказы и общая сумма каждого клиента:");
 
-        System.out.println("\nВсего клиентов: " + customerTotals.size());
+        groupedOrders.forEach((customerName, customerOrders) -> {
+            double total = customerTotals.get(customerName);
+
+            System.out.println("\nКлиент: " + customerName);
+            System.out.println("Количество заказов: " + customerOrders.size());
+            System.out.println("Общая сумма заказов: " + total);
+        });
+
+        System.out.println("\nВсего уникальных клиентов: " + groupedOrders.size());
+
+        ///////////////////////////////////////
+
+        Customer richestCustomer =
+                restaurantOrders.getCustomerWithMaxTotal();
+
+        if (richestCustomer != null) {
+            double total = restaurantOrders.getTotalByCustomerName(
+                    richestCustomer.getFullName()
+            );
+
+            System.out.println("\nКлиент с максимальной суммой заказов:");
+            System.out.println("Имя: " + richestCustomer.getFullName());
+            System.out.println("Email: " + richestCustomer.getEmail());
+            System.out.println("Общая сумма: " + total);
+        }
+
+        Customer cheapestCustomer =
+                restaurantOrders.getCustomerWithMinTotal();
+
+        if (cheapestCustomer != null) {
+            double total = restaurantOrders.getTotalByCustomerName(
+                    cheapestCustomer.getFullName()
+            );
+
+            System.out.println("\nКлиент с минимальной суммой заказов:");
+            System.out.println("Имя: " + cheapestCustomer.getFullName());
+            System.out.println("Email: " + cheapestCustomer.getEmail());
+            System.out.println("Общая сумма: " + total);
+        }
+
+        /////////////////////////////////////////////
+
+        System.out.println("\nКоличество проданных товаров:");
+
+        Map<String, Integer> soldItems =
+                restaurantOrders.getSoldItemsByName();
+
+        soldItems.forEach((itemName, amount) ->
+                System.out.println(itemName + " — " + amount + " шт."));
+
+        System.out.println("\nВсего видов товаров: " + soldItems.size());
     }
 }
