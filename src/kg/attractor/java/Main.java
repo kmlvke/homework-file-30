@@ -82,6 +82,25 @@ public class Main {
 
         ////////////////////////////////////////////////////////
 
+        System.out.print("\nВведи минимальную стоимость: ");
+        double min = scanner.nextDouble();
 
+        System.out.print("Введи максимальную стоимость: ");
+        double max = scanner.nextDouble();
+
+        List<Order> ordersBetween =
+                restaurantOrders.getOrdersBetween(min, max);
+
+        System.out.println("Заказы в указанном диапазоне:");
+
+        ordersBetween.forEach(order ->
+                System.out.println(order.getTotal()));
+
+        System.out.println("Количество заказов: " + ordersBetween.size());
+
+        ////////////////////////////////////
+
+        System.out.println("Общая стоимость всех заказов: "
+                + restaurantOrders.getTotalCost());
     }
 }

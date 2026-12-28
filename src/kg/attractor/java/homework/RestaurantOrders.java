@@ -76,4 +76,16 @@ public class RestaurantOrders {
                 .orElse(null);
     }
 
+    public List<Order> getOrdersBetween(double minOrderTotal, double maxOrderTotal) {
+        return orders.stream()
+                .filter(order -> order.getTotal() > minOrderTotal
+                        && order.getTotal() < maxOrderTotal)
+                .toList();
+    }
+
+    public double getTotalCost() {
+        return orders.stream()
+                .mapToDouble(Order::getTotal)
+                .sum();
+    }
 }
